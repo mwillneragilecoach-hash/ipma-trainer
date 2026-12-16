@@ -156,7 +156,7 @@ function home(){
   <div class="stats"><div class="stat"><b>${all.m}</b><span>von ${all.t} sicher</span></div><div class="stat"><b>${td}</b><span>heute beantwortet</span></div><div class="stat"><b>${streak()}</b><span>Tage in Folge</span></div></div></header>
   ${decks.map(d=>{const p=prog(d);return `<button class="deck" data-deck="${d.id}"><span class="tag">${esc(d.tag)}</span><h2>${esc(d.title)}</h2><p>${esc(d.sub)}</p>${bar(p)}<div class="meta"><span>${p.m} sicher · ${p.s} in Arbeit</span><span>${p.t} Fragen · ${d.secs.length} Teile</span></div></button>`}).join('')}
   ${feedbackCard()}
-  <p class="foot">Grün = zweimal hintereinander richtig. Orange = schon gesehen.<br><button id="reset">Fortschritt zurücksetzen</button></p>`;
+  <p class="foot">Grün = zweimal hintereinander richtig. Orange = schon gesehen.<br>Inoffizielle Lernhilfe, nicht verbunden mit IPMA® oder GPM. Version 1.2<br><button id="reset">Fortschritt zurücksetzen</button></p>`;
   app.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>go('deck-'+b.dataset.deck));
   bindFeedback();
   document.getElementById('reset').onclick=()=>confirmBox('Gesamten Lernfortschritt löschen?',()=>{S={st:{},days:[],today:{d:'',n:0}};save();home()});
